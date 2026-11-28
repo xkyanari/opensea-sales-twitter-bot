@@ -10,7 +10,7 @@ const twitterConfig = {
 
 const twitterClient = new twit(twitterConfig);
 
-// Tweet a text-based status
+
 async function tweet(tweetText) {
     const tweet = {
         status: tweetText,
@@ -25,12 +25,12 @@ async function tweet(tweetText) {
     });
 }
 
-// OPTIONAL - use this method if you want the tweet to include the full image file of the OpenSea item in the tweet.
+
 async function tweetWithImage(tweetText, imageUrl) {
-    // Format our image to base64
+    
     const processedImage = await getBase64(imageUrl);
 
-    // Upload the item's image from OpenSea to Twitter & retrieve a reference to it
+    
     twitterClient.post('media/upload', { media_data: processedImage }, (error, media, response) => {
         if (!error) {
             const tweet = {
@@ -51,7 +51,7 @@ async function tweetWithImage(tweetText, imageUrl) {
     });
 }
 
-// Format a provided URL into it's base64 representation
+
 function getBase64(url) {
     return axios.get(url, { responseType: 'arraybuffer'}).then(response => Buffer.from(response.data, 'binary').toString('base64'))
 }
